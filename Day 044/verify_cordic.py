@@ -114,8 +114,8 @@ def load_results(path):
 
 def run_simulation(here):
     """Compile and run the testbench with Icarus Verilog."""
-    cmds = [["iverilog", "-g2012", "-o", "cordic.vvp", "tb.v", "cordic_rotation.v"],
-            ["vvp", "cordic.vvp"]]
+    cmds = [["iverilog", "-g2012", "-o", "cordic.vvp", "tb_updated.v", "cordic_rotation_updated.v"],
+        ["vvp", "cordic.vvp"]]
     for cmd in cmds:
         r = subprocess.run(cmd, cwd=here, capture_output=True, text=True)
         if r.returncode != 0:
